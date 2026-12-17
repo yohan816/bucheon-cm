@@ -1,0 +1,17 @@
+{
+  "name": "부천대장 A-1·2·12BL 통합CM단",
+  "short_name": "부천대장 CM단",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f9f2",
+  "theme_color": "#133223",
+  "icons": [
+    {
+      "src": "./icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
