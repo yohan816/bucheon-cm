@@ -8,7 +8,7 @@
   <!-- 카카오톡 공유 미리보기 -->
   <meta property="og:title" content="부천대장 A-1·2·12BL 통합CM단 그룹웨어" />
   <meta property="og:description" content="현장 일정 · 비상연락망 · 공사 개요 · 업무 매뉴얼" />
-  <meta property="og:image" content="./icon.png" />
+  <meta property="og:image" content="https://yohan816.github.io/bucheon-cm/icon.png" />
 
   <!-- 앱 설치(PWA) 및 아이폰 홈 화면 설정 -->
   <link rel="manifest" href="./manifest.json" />
@@ -21,7 +21,7 @@
   <style>
     :root {
       --deep:#133223; --deep-2:#1d4a34;
-      --pastel:#e7f4e0; --pastel-bd:#b1d89f; --lime:#a8e08d;
+      --pastel:#e7f4e0; --pastel-bd:#b1d89f;
       --bg:#f4f9f2; --surface:#ffffff;
       --text:#132419; --text-2:#344a3b; --muted:#5c7263;
       --line:#dcead6;
@@ -32,67 +32,11 @@
       font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
       background: var(--bg); color: var(--text); word-break: keep-all;
     }
-    .app-wrap { display: flex; flex-direction: column; width: 100%; height: 100%; }
-
-    /* 상단 앱 설치 배너 (외부 브라우저 모바일 접속 시에만 표시) */
-    .install-bar {
-      display: none; align-items: center; justify-content: space-between; gap: 10px;
-      background: var(--deep); color: #fff;
-      padding: calc(10px + env(safe-area-inset-top, 0px)) 14px 10px;
-      border-bottom: 1px solid rgba(168,224,141,.28);
-      flex-shrink: 0;
-    }
-    .install-bar.show { display: flex; }
-    .ib-info { min-width: 0; flex: 1; }
-    .ib-title { font-size: 0.92rem; font-weight: 700; color: #fff; line-height: 1.3; }
-    .ib-sub { font-size: 0.76rem; color: #cbe3cf; margin-top: 2px; }
-    .ib-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-    .ib-btn {
-      border: none; background: var(--pastel); color: var(--deep);
-      padding: 8px 13px; border-radius: 7px; font-size: 0.85rem; font-weight: 800;
-      cursor: pointer; white-space: nowrap;
-    }
-    .ib-close {
-      border: 1px solid rgba(255,255,255,.25); background: transparent; color: #d3e5d7;
-      width: 32px; height: 32px; border-radius: 7px; font-size: 0.9rem; font-weight: 700;
-      cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
-    }
-
-    /* Apps Script 포털 본체 */
     .portal-frame {
-      flex: 1; width: 100%; height: 100%; border: none; background: var(--bg);
-      display: block;
+      width: 100%; height: 100%; border: none; background: var(--bg); display: block;
     }
 
-    /* 카카오톡 인앱 브라우저 탈출 안내 화면 */
-    .kakao-gate {
-      display: none; position: fixed; inset: 0; z-index: 100;
-      background: linear-gradient(160deg, #133223 0%, #1d4a34 100%);
-      color: #fff; padding: 28px 22px;
-      flex-direction: column; align-items: center; justify-content: center; text-align: center;
-    }
-    .kakao-gate.show { display: flex; }
-    .kg-card {
-      width: 100%; max-width: 380px; background: var(--surface); color: var(--text);
-      border-radius: 14px; padding: 26px 22px; box-shadow: 0 14px 36px rgba(0,0,0,.28);
-    }
-    .kg-eyebrow {
-      font-size: 0.74rem; font-weight: 800; letter-spacing: 0.06em;
-      color: var(--deep-2); margin-bottom: 6px;
-    }
-    .kg-card h2 { font-size: 1.2rem; font-weight: 800; color: var(--deep); line-height: 1.4; }
-    .kg-card p { font-size: 0.92rem; color: var(--text-2); margin-top: 10px; line-height: 1.6; }
-    .kg-btn-main {
-      width: 100%; margin-top: 20px; border: none; background: var(--deep-2); color: #fff;
-      padding: 14px 16px; border-radius: 10px; font-size: 1rem; font-weight: 800; cursor: pointer;
-    }
-    .kg-btn-sub {
-      width: 100%; margin-top: 10px; border: 1px solid var(--pastel-bd); background: var(--pastel);
-      color: var(--deep); padding: 11px 14px; border-radius: 10px;
-      font-size: 0.9rem; font-weight: 700; cursor: pointer;
-    }
-
-    /* 수동 설치 안내 모달 (아이폰 사파리 / 안드로이드 수동) */
+    /* 설치 · 외부 브라우저 안내 모달 */
     .modal-bg {
       display: none; position: fixed; inset: 0; z-index: 110;
       background: rgba(19,50,35,.55); padding: 18px;
@@ -123,59 +67,45 @@
       display: inline-block; width: 18px; height: 18px; vertical-align: -3px;
       stroke: var(--deep-2); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
     }
-    .modal-close-btn {
-      width: 100%; margin-top: 10px; border: none; background: var(--deep-2); color: #fff;
-      padding: 12px; border-radius: 9px; font-size: 0.94rem; font-weight: 700; cursor: pointer;
+    .modal-act-btn {
+      display: block; width: 100%; text-align: center; text-decoration: none;
+      margin-top: 12px; border: none; background: var(--deep-2); color: #fff;
+      padding: 13px; border-radius: 9px; font-size: 0.96rem; font-weight: 800; cursor: pointer;
     }
+    .modal-close-btn {
+      width: 100%; margin-top: 8px; border: 1px solid var(--pastel-bd); background: var(--pastel);
+      color: var(--deep); padding: 11px; border-radius: 9px; font-size: 0.92rem; font-weight: 700; cursor: pointer;
+    }
+
+    .toast {
+      position: fixed; bottom: 96px; left: 50%; transform: translateX(-50%);
+      background: var(--deep); color: #eef9e8; padding: 11px 18px; border-radius: 9px;
+      font-size: 0.88rem; font-weight: 600; opacity: 0; pointer-events: none; transition: .2s; z-index: 120;
+      max-width: 90vw; text-align: center; box-shadow: 0 6px 20px rgba(19,50,35,.26);
+    }
+    .toast.show { opacity: 1; }
   </style>
 </head>
 <body>
-  <div class="app-wrap">
-    <!-- 상단 홈 화면 추가 바 -->
-    <div class="install-bar" id="installBar">
-      <div class="ib-info">
-        <div class="ib-title">부천대장 통합CM단 포털</div>
-        <div class="ib-sub" id="installSub">홈 화면에 추가해 앱처럼 바로 열어보세요</div>
-      </div>
-      <div class="ib-actions">
-        <button class="ib-btn" id="installBtn" onclick="handleInstallClick()">홈 화면 추가</button>
-        <button class="ib-close" onclick="dismissBar()" aria-label="닫기">✕</button>
-      </div>
-    </div>
+  <iframe
+    id="portalFrame"
+    class="portal-frame"
+    title="부천대장 통합CM단 그룹웨어"
+    allow="clipboard-read; clipboard-write"
+  ></iframe>
 
-    <!-- Apps Script 포털 화면 -->
-    <iframe
-      id="portalFrame"
-      class="portal-frame"
-      title="부천대장 통합CM단 그룹웨어"
-      allow="clipboard-read; clipboard-write"
-    ></iframe>
-  </div>
-
-  <!-- 카카오톡 인앱 브라우저 전환 화면 -->
-  <div class="kakao-gate" id="kakaoGate">
-    <div class="kg-card">
-      <div class="kg-eyebrow">BUCHEON DAEJANG CM PORTAL</div>
-      <h2>외부 브라우저로 이동합니다</h2>
-      <p id="kakaoDesc">
-        홈 화면에 바로가기를 설치하려면<br/>
-        <strong>크롬(안드로이드)</strong> 또는 <strong>사파리(아이폰)</strong>에서 열어야 합니다.
-      </p>
-      <button class="kg-btn-main" id="openExtBtn" onclick="openExternalBrowser()">외부 브라우저로 열기</button>
-      <button class="kg-btn-sub" onclick="continueInKakao()">설치 없이 카카오톡에서 바로 보기</button>
-    </div>
-  </div>
-
-  <!-- 아이폰 / 수동 설치 안내 모달 -->
+  <!-- 안내 및 설치 실행 모달 -->
   <div class="modal-bg" id="guideModal" onclick="if(event.target===this) closeGuide()">
     <div class="modal-box">
       <div class="modal-hd">
-        <h3 id="guideTitle">홈 화면에 추가하는 방법</h3>
+        <h3 id="guideTitle">안내</h3>
       </div>
-      <div id="guideSteps"></div>
-      <button class="modal-close-btn" onclick="closeGuide()">확인</button>
+      <div id="guideBody"></div>
+      <div id="guideActions"></div>
+      <button class="modal-close-btn" onclick="closeGuide()">닫기</button>
     </div>
   </div>
+  <div class="toast" id="toast"></div>
 
   <script>
     // ★ 아래 따옴표 안에 배포된 Google Apps Script 웹 앱 주소(.../exec)를 넣으세요 ★
@@ -184,85 +114,150 @@
     var ua = navigator.userAgent || '';
     var isKakao = /KAKAOTALK/i.test(ua);
     var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-    var isAndroid = /Android/i.test(ua);
-    var isMobile = isIOS || isAndroid;
     var isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-
     var deferredPrompt = null;
-    var frameLoaded = false;
 
-    // 서비스 워커 등록 (안드로이드 1클릭 설치 필수 조건)
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('./sw.js').catch(function() {});
     }
 
-    // 안드로이드 크롬/삼성 인터넷 설치 이벤트 감지
     window.addEventListener('beforeinstallprompt', function(e) {
       e.preventDefault();
       deferredPrompt = e;
-      if (!isStandalone && !isKakao) {
-        document.getElementById('installSub').textContent = '버튼 한 번으로 홈 화면에 앱 설치';
-        document.getElementById('installBar').classList.add('show');
-      }
     });
 
     window.addEventListener('appinstalled', function() {
       deferredPrompt = null;
-      document.getElementById('installBar').classList.remove('show');
+      closeGuide();
+      showToast('홈 화면에 앱이 설치되었습니다.');
     });
 
-    function loadPortal() {
-      if (frameLoaded) return;
-      frameLoaded = true;
+    // 포털 바로 로딩 (카카오톡에서도 자동 이동 없이 즉시 표시)
+    window.addEventListener('DOMContentLoaded', function() {
       document.getElementById('portalFrame').src = GAS_URL;
+    });
+
+    // Apps Script(Index.html) 설정 탭에서 오는 버튼 요청 처리
+    window.addEventListener('message', function(event) {
+      var data = event.data;
+      if (!data || !data.type) return;
+
+      if (data.type === 'CM_OPEN_EXTERNAL') {
+        handleOpenExternal();
+      } else if (data.type === 'CM_INSTALL_APP') {
+        handleInstallApp();
+      }
+    });
+
+    function getExtUrl() {
+      return 'kakaotalk://web/openExternal?url=' + encodeURIComponent(window.location.href);
     }
 
-    function openExternalBrowser() {
-      var targetUrl = window.location.href;
-      // 안드로이드·아이폰 카카오톡 공통 외부 브라우저 호출 스킴
-      window.location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(targetUrl);
+    function handleOpenExternal() {
+      if (!isKakao) {
+        showToast('이미 외부 브라우저로 접속 중입니다. 아래 [홈 화면에 추가]를 눌러주세요.');
+        return;
+      }
+      var extUrl = getExtUrl();
+      window.location.href = extUrl;
+
+      // 일부 아이폰 기기에서 자동 전환이 막힐 경우 직접 누를 수 있는 버튼 표시
+      setTimeout(function() {
+        if (!document.hidden) {
+          openModal(
+            '외부 브라우저로 이동',
+            '<p style="font-size:0.93rem;color:var(--text-2);line-height:1.6;">자동으로 열리지 않으면 아래 버튼을 한 번 더 눌러 ' +
+            (isIOS ? '<strong>사파리(Safari)</strong>' : '<strong>크롬 / 인터넷 브라우저</strong>') +
+            '로 이동해 주세요.</p>',
+            '<a class="modal-act-btn" href="' + extUrl + '">' + (isIOS ? '사파리(Safari)로 열기' : '외부 브라우저로 열기') + '</a>'
+          );
+        }
+      }, 600);
     }
 
-    function continueInKakao() {
-      document.getElementById('kakaoGate').classList.remove('show');
-      loadPortal();
+    function runNativeInstall() {
+      if (!deferredPrompt) {
+        closeGuide();
+        showManualGuide();
+        return;
+      }
+      var p = deferredPrompt;
+      deferredPrompt = null;
+      p.prompt();
+      p.userChoice.then(function() {
+        closeGuide();
+      }).catch(function() {
+        closeGuide();
+      });
     }
 
-    function dismissBar() {
-      document.getElementById('installBar').classList.remove('show');
-      try { sessionStorage.setItem('cm_bar_closed', '1'); } catch (e) {}
-    }
-
-    function handleInstallClick() {
-      // 1. 안드로이드 1클릭 즉시 설치 지원 시
-      if (deferredPrompt) {
-        deferredPrompt.prompt();
-        deferredPrompt.userChoice.then(function(choice) {
-          if (choice && choice.outcome === 'accepted') {
-            document.getElementById('installBar').classList.remove('show');
-          }
-          deferredPrompt = null;
-        });
+    function handleInstallApp() {
+      if (isStandalone) {
+        showToast('이미 홈 화면에 추가된 앱으로 실행 중입니다.');
         return;
       }
 
-      // 2. 아이폰(Safari) 안내
+      // 카카오톡 내부에서 2단계 버튼을 먼저 눌렀을 때
+      if (isKakao) {
+        var extUrl = getExtUrl();
+        openModal(
+          '먼저 외부 브라우저로 열어주세요',
+          '<p style="font-size:0.93rem;color:var(--text-2);line-height:1.6;">카카오톡 화면 안에서는 홈 화면 추가가 제한됩니다.<br/>아래 버튼으로 <strong>' +
+          (isIOS ? '사파리(Safari)' : '크롬 / 인터넷 브라우저') +
+          '</strong>를 먼저 연 뒤 <strong>기타 → 설정</strong>에서 다시 눌러주세요.</p>',
+          '<a class="modal-act-btn" href="' + extUrl + '">1단계 · 외부 브라우저로 열기</a>'
+        );
+        return;
+      }
+
+      // 안드로이드 1클릭 설치 가능 상태
+      if (deferredPrompt) {
+        try {
+          var res = deferredPrompt.prompt();
+          if (res && typeof res.catch === 'function') {
+            res.catch(function() { showInstallConfirmModal(); });
+          }
+        } catch (err) {
+          showInstallConfirmModal();
+        }
+        return;
+      }
+
+      showManualGuide();
+    }
+
+    function showInstallConfirmModal() {
+      openModal(
+        '홈 화면에 앱 설치',
+        '<p style="font-size:0.94rem;color:var(--text-2);line-height:1.6;">아래 버튼을 누르면 바탕화면에 <strong>부천대장 CM단</strong> 앱 아이콘이 바로 설치됩니다.</p>',
+        '<button class="modal-act-btn" onclick="runNativeInstall()">지금 홈 화면에 설치</button>'
+      );
+    }
+
+    function showManualGuide() {
       if (isIOS) {
         var shareSvg = '<svg class="share-ico" viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>';
-        document.getElementById('guideTitle').textContent = '아이폰 홈 화면 추가 방법';
-        document.getElementById('guideSteps').innerHTML =
+        openModal(
+          '아이폰 홈 화면 추가 방법',
           '<div class="step-item"><span class="step-num">1</span><div class="step-txt">화면 하단 가운데의 <strong>공유 버튼</strong> ' + shareSvg + ' 을 누르세요.</div></div>' +
           '<div class="step-item"><span class="step-num">2</span><div class="step-txt">메뉴를 아래로 내려 <strong>[홈 화면에 추가]</strong>를 선택하세요.</div></div>' +
-          '<div class="step-item"><span class="step-num">3</span><div class="step-txt">우측 상단의 <strong>[추가]</strong>를 누르면 바탕화면에 앱이 생성됩니다.</div></div>';
-        document.getElementById('guideModal').classList.add('open');
-        return;
+          '<div class="step-item"><span class="step-num">3</span><div class="step-txt">우측 상단의 <strong>[추가]</strong>를 누르면 바탕화면에 앱이 생성됩니다.</div></div>',
+          ''
+        );
+      } else {
+        openModal(
+          '홈 화면 추가 방법',
+          '<div class="step-item"><span class="step-num">1</span><div class="step-txt">브라우저 우측 상단 <strong>[ ⋮ ]</strong> 또는 하단 <strong>[ ≡ ]</strong> 메뉴 버튼을 누르세요.</div></div>' +
+          '<div class="step-item"><span class="step-num">2</span><div class="step-txt"><strong>[홈 화면에 추가]</strong> 또는 <strong>[앱 설치]</strong>를 선택하면 바탕화면에 생성됩니다.</div></div>',
+          ''
+        );
       }
+    }
 
-      // 3. 안드로이드 수동 안내 (이미 팝업을 닫았거나 기본 브라우저 특성상 수동 필요 시)
-      document.getElementById('guideTitle').textContent = '안드로이드 홈 화면 추가 방법';
-      document.getElementById('guideSteps').innerHTML =
-        '<div class="step-item"><span class="step-num">1</span><div class="step-txt">브라우저 우측 상단 <strong>[ ⋮ ]</strong> 또는 하단 <strong>[ ≡ ]</strong> 메뉴 버튼을 누르세요.</div></div>' +
-        '<div class="step-item"><span class="step-num">2</span><div class="step-txt"><strong>[홈 화면에 추가]</strong> 또는 <strong>[앱 설치]</strong>를 누르면 바탕화면에 생성됩니다.</div></div>';
+    function openModal(title, bodyHtml, actionsHtml) {
+      document.getElementById('guideTitle').textContent = title;
+      document.getElementById('guideBody').innerHTML = bodyHtml;
+      document.getElementById('guideActions').innerHTML = actionsHtml || '';
       document.getElementById('guideModal').classList.add('open');
     }
 
@@ -270,33 +265,14 @@
       document.getElementById('guideModal').classList.remove('open');
     }
 
-    // 초기 실행 분기
-    window.addEventListener('DOMContentLoaded', function() {
-      if (isKakao) {
-        var btn = document.getElementById('openExtBtn');
-        var desc = document.getElementById('kakaoDesc');
-        if (isIOS) {
-          btn.textContent = '사파리(Safari)로 열기';
-          desc.innerHTML = '홈 화면에 앱을 추가하려면 <strong>사파리(Safari)</strong>에서 열어야 합니다.<br/>자동으로 열리지 않으면 아래 버튼을 눌러주세요.';
-        } else if (isAndroid) {
-          btn.textContent = '크롬 / 인터넷 브라우저로 열기';
-          desc.innerHTML = '홈 화면에 앱을 설치하려면 <strong>외부 브라우저</strong>에서 열어야 합니다.<br/>자동으로 열리지 않으면 아래 버튼을 눌러주세요.';
-        }
-        document.getElementById('kakaoGate').classList.add('show');
-        // 카카오톡 진입 즉시 외부 브라우저 자동 호출
-        openExternalBrowser();
-        return;
-      }
-
-      // 외부 브라우저(또는 설치된 앱)로 열렸을 때
-      loadPortal();
-
-      var closed = false;
-      try { closed = sessionStorage.getItem('cm_bar_closed') === '1'; } catch (e) {}
-      if (isMobile && !isStandalone && !closed) {
-        document.getElementById('installBar').classList.add('show');
-      }
-    });
+    var tt;
+    function showToast(m) {
+      var e = document.getElementById('toast');
+      e.textContent = m;
+      e.classList.add('show');
+      clearTimeout(tt);
+      tt = setTimeout(function() { e.classList.remove('show'); }, 2600);
+    }
   </script>
 </body>
 </html>
