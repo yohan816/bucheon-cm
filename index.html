@@ -12,9 +12,9 @@
 
   <!-- 앱 설치(PWA) 및 아이폰 홈 화면 설정 -->
   <link rel="manifest" href="./manifest.json" />
-  <meta name="theme-color" content="#133223" />
+  <meta name="theme-color" content="#f4f9f2" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="부천대장 CM단" />
   <link rel="apple-touch-icon" href="./icon.png" />
 
@@ -27,13 +27,32 @@
       --line:#dcead6;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body {
-      width: 100%; height: 100%; height: 100dvh; overflow: hidden;
+    html {
+      width: 100%; height: 100%; overflow: hidden;
+      background: var(--bg);
+    }
+    body {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: max(0px, calc(env(safe-area-inset-bottom, 0px) - 16px));
+      background: linear-gradient(to bottom, #f4f9f2 0%, #f4f9f2 50%, #ffffff 50%, #ffffff 100%);
       font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-      background: var(--bg); color: var(--text); word-break: keep-all;
+      color: var(--text);
+      word-break: keep-all;
     }
     .portal-frame {
-      width: 100%; height: 100%; border: none; background: var(--bg); display: block;
+      flex: 1;
+      width: 100%;
+      min-height: 0;
+      border: none;
+      background: var(--bg);
+      display: block;
     }
 
     /* 설치 · 외부 브라우저 안내 모달 */
@@ -109,7 +128,7 @@
 
   <script>
     // ★ 아래 따옴표 안에 배포된 Google Apps Script 웹 앱 주소(.../exec)를 넣으세요 ★
-    var GAS_URL = 'https://script.google.com/macros/s/AKfycbzJvLiDaWj3WwQUokzagDi8SJABF7SyNYH8jWeof9gNw_tPOxAgMhrlr4AFE6GzGV8e/exec';
+    var GAS_URL = '여기에_앱스스크립트_배포_URL_입력';
 
     var ua = navigator.userAgent || '';
     var isKakao = /KAKAOTALK/i.test(ua);
@@ -132,12 +151,10 @@
       showToast('홈 화면에 앱이 설치되었습니다.');
     });
 
-    // 포털 바로 로딩 (카카오톡에서도 자동 이동 없이 즉시 표시)
     window.addEventListener('DOMContentLoaded', function() {
       document.getElementById('portalFrame').src = GAS_URL;
     });
 
-    // Apps Script(Index.html) 설정 탭에서 오는 버튼 요청 처리
     window.addEventListener('message', function(event) {
       var data = event.data;
       if (!data || !data.type) return;
@@ -161,7 +178,6 @@
       var extUrl = getExtUrl();
       window.location.href = extUrl;
 
-      // 일부 아이폰 기기에서 자동 전환이 막힐 경우 직접 누를 수 있는 버튼 표시
       setTimeout(function() {
         if (!document.hidden) {
           openModal(
@@ -197,20 +213,18 @@
         return;
       }
 
-      // 카카오톡 내부에서 2단계 버튼을 먼저 눌렀을 때
       if (isKakao) {
         var extUrl = getExtUrl();
         openModal(
           '먼저 외부 브라우저로 열어주세요',
           '<p style="font-size:0.93rem;color:var(--text-2);line-height:1.6;">카카오톡 화면 안에서는 홈 화면 추가가 제한됩니다.<br/>아래 버튼으로 <strong>' +
           (isIOS ? '사파리(Safari)' : '크롬 / 인터넷 브라우저') +
-          '</strong>를 먼저 연 뒤 <strong>기타 → 설정</strong>에서 다시 눌러주세요.</p>',
+          '</strong>를 먼저 연 뒤 <strong>기타 → 화면 · 앱 설정</strong>에서 다시 눌러주세요.</p>',
           '<a class="modal-act-btn" href="' + extUrl + '">1단계 · 외부 브라우저로 열기</a>'
         );
         return;
       }
 
-      // 안드로이드 1클릭 설치 가능 상태
       if (deferredPrompt) {
         try {
           var res = deferredPrompt.prompt();
